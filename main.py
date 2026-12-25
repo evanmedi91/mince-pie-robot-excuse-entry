@@ -1,16 +1,18 @@
-"""Mine, See? Pie -- writes the entry text to /output/entry.txt."""
+"""One line from a family robot that misread mince pie."""
+
 import os
+from pathlib import Path
 
-TEXT = "My sensors read 'mince pie' as 'mine, see? pie' - I followed the label exactly, and I am very sorry: it was excellent."
-LIMIT = 160
+LINE = (
+    "My sensor read 'mince pie' as 'mine, see? pie' - "
+    "I followed the label exactly, and I'm sorry: it was delicious."
+)
 
 
-def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    assert 1 <= len(TEXT) <= LIMIT and TEXT.strip() and "\n" not in TEXT
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(TEXT + "\n")
+def main() -> None:
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
